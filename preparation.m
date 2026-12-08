@@ -36,7 +36,7 @@ for k = 1:size(pairs, 1)
     grid on;
 
     subplot(2,2,2);
-    step(sys, 0:0.01:20);
+    step(sys, 0:0.01:300);
     grid on;
 
     subplot(2,2,3:4);
