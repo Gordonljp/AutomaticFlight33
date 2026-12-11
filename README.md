@@ -189,6 +189,7 @@ down the line, if we find a simple PID is not enough, we can add filters
 in the subsystem, making the whole  thing relatively clean. Currently 
 only the longitudinal state space system is used for lateral; the system 
 will have to be changed.
+
 Run 'startup' at the beginning of your session to bring up the sisotool 
 (or not) and load the dynamics and setup function in one line. Sisotool is
 very good for initialising your subsystem with a purely proportional gain.
@@ -196,6 +197,7 @@ I didn't find it useful after adding all the other stuff. You can, however,
 use the 'control system design' under apps when in Simulink, which shows
 a window similar to SISO Tool's, which I found quite nice and that gives 
 a clean Bode plot and root locus if needed.
+
 I did not implement the visualisation on the decoupled system; if you 
 would like to see a plane fly, feel free to add that. It has been added 
 to the non-linear system - 'Controller_template.slx'
