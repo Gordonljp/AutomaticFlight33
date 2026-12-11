@@ -180,3 +180,26 @@ README for current setup and running instructions.
 
 ## Overleaf Link
 https://www.overleaf.com/project/6b119e6d9ecab190e9a5de80/share#6d4eb1a3ec7b6aa972a681acfcb7d725e6281c79f8b74484
+
+## L1 - Gordon
+I have implemented in the Simulink folder the linear_decoupled_system.slx 
+file; this now serves as the platform for all my development of the 
+decoupled system dynamics. The load factor block is in there; further 
+down the line, if we find a simple PID is not enough, we can add filters 
+in the subsystem, making the whole  thing relatively clean. Currently 
+only the longitudinal state space system is used for lateral; the system 
+will have to be changed.
+Run 'startup' at the beginning of your session to bring up the sisotool 
+(or not) and load the dynamics and setup function in one line. Sisotool is
+very good for initialising your subsystem with a purely proportional gain.
+I didn't find it useful after adding all the other stuff. You can, however,
+use the 'control system design' under apps when in Simulink, which shows
+a window similar to SISO Tool's, which I found quite nice and that gives 
+a clean Bode plot and root locus if needed.
+I did not implement the visualisation on the decoupled system; if you 
+would like to see a plane fly, feel free to add that. It has been added 
+to the non-linear system - 'Controller_template.slx'
+
+The reasons I have implemented the model in Simulink instead of writing out PID control in MATLAB:
+1. I genuinely don't know how to tune the integrator and differentiator under PID control in MATLAB
+2. We will have to integrate the controller in the Simulink non-linear model one day, so copying and pasting this way is faster down the line.
