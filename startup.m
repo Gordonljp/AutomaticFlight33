@@ -25,6 +25,10 @@ if p ~= 'false'
     sys = minreal(sys);
     disp(name);
     
+<<<<<<< HEAD
     sisotool(sys)
+=======
+    
+>>>>>>> origin/longitudinal
     
 end
