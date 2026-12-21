@@ -11,8 +11,10 @@ C_act(2,7) = 1;
 C_aug =[C_long; C_act];
 D_aug = [D_long; zeros(2, size(B_long, 2))];
 initial_L2 = zeros(nx,1);
-initial_L2(3,1) = -20;
+initial_L2(1,1) = 10000; %ft
+initial_L2(3,1) = 600; %m/s
 K_v = 190;
 Ki_v = 12;
 Kd_v = 0;
 
+Nz_command = [0,0];
