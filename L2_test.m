@@ -1,5 +1,6 @@
 mdl = 'linear_decoupled_system';
 params;                                         % gains
+initial_L2(3,1) = -20; %ft/s
 simOut = sim(mdl, 'StopTime','60', ...
     'SolverType','Fixed-step', 'Solver','ode4', 'FixedStep','0.001');
 
@@ -23,7 +24,7 @@ th_tot  = th_trim + th_act;% total Thrust
 th_rate = diff(th_act) ./ diff(t); %actual thrust rate
 
 L2_pass = all(abs(vt(t >= 30)) <= 12);
-vt_overshoot = abs(0-max(vt));
+vt_overshoot = 0-max(vt); % abs removed to show undershoot
 
 % Printing and Plotting
 fprintf('Speed reaches and stays between +-12ft/s of trim value (L2 Test Pass) %d \n',L2_pass)

@@ -1,20 +1,15 @@
-K_q = -11;
-K_n = -4.7; %-3.7
-Ki_n = -2.7; %-1.7
-Kd_n = 0; %0
-index_thrust_state = 6;
-index_elevator_state = 7;
-nx = size(A_long,1);
-C_act = zeros(2,nx);
-C_act(1,6) = 1;
-C_act(2,7) = 1;
-C_aug =[C_long; C_act];
-D_aug = [D_long; zeros(2, size(B_long, 2))];
-initial_L2 = zeros(nx,1);
-initial_L2(1,1) = 10000; %ft
-initial_L2(3,1) = 600; %m/s
-K_v = 190;
-Ki_v = 12;
+K_q = -0.1;
+
+K_n = -0.027;
+Ki_n = -0.03;
+Kd_n = -0.01;
+
+K_v = 20; %190
+Ki_v = 0.2; %12
 Kd_v = 0;
+
+Kd_h = 0.00001;
+N_h = 90;
+
 
 Nz_command = [0,0];
