@@ -13,7 +13,7 @@ pairs = {
 
 p = false;
 
-if p ~= 'false'
+if p ~= false
     name = pairs{p, 1};
     sys = pairs{p, 2};
     tol = 1e-8 * max(abs(sys.A(:)));
@@ -37,5 +37,5 @@ C_act(2,7) = 1;
 C_aug =[C_long; C_act];
 D_aug = [D_long; zeros(2, size(B_long, 2))];
 initial_L2 = zeros(nx,1);
-initial_L2(1,1) = 0; %ft
+initial_L2(1,1) = 100; %ft
 initial_L2(3,1) = 0; %ft/s
